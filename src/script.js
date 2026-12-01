@@ -16,6 +16,28 @@ const cartDropdown = document.getElementById('cart-dropdown');
 // cart content
 const cartContent = document.getElementById('cart-content');
 const UNIT_PRICE = 125;
+// img selecting
+const mainProductImg = document.getElementById('main-product-img');
+const thumbBtns = document.querySelectorAll('.thumb-btn');
+const mobilePrevBtn = document.getElementById('mobile-prev-btn');
+const mobileNextBtn = document.getElementById('mobile-next-btn');
+// lightbox modal
+const lightboxModal = document.getElementById('lightbox-modal');
+const lightboxCloseBtn = document.getElementById('lightbox-close-btn');
+const lightboxMainImg = document.getElementById('lightbox-main-img');
+const lightboxPrevBtn = document.getElementById('lightbox-prev-btn');
+const lightboxNextBtn = document.getElementById('lightbox-next-btn');
+const lightboxThumbBtns = document.querySelectorAll('.lightbox-thumb-btn');
+// local storage key
+const CART_STORAGE_KEY = 'sneakers_cart_quantity';
+
+// product images array
+const productImages = [
+  './images/image-product-1.jpg',
+  './images/image-product-2.jpg',
+  './images/image-product-3.jpg',
+  './images/image-product-4.jpg',
+];
 
 
 // navbar drawer functionality
@@ -88,7 +110,8 @@ addToCartBtn.addEventListener('click', () => {
   quantity = 0;
   updateQuantityUI();
   updateCartBadge();
-  renderCartUI(); // <- Naya addition
+  renderCartUI(); 
+  saveCartToStorage();
 });
 
 
@@ -156,5 +179,152 @@ function renderCartUI() {
     cartQuantity = 0;
     updateCartBadge();
     renderCartUI();
+    saveCartToStorage();
   });
 }
+
+
+// Product gallery functionality
+let currentImageIndex = 0;
+
+function updateGalleryUI() {
+  mainProductImg.src = productImages[currentImageIndex];
+
+  thumbBtns.forEach((btn, idx) => {
+    const thumbImg = btn.querySelector('img');
+    const isActive = idx === currentImageIndex;
+
+    btn.classList.toggle('border-[var(--orange)]', isActive);
+    btn.classList.toggle('border-transparent', !isActive);
+
+    if (thumbImg) {
+      thumbImg.classList.toggle('opacity-50', isActive);
+    }
+  });
+}
+
+// Desktop thumbnails click
+thumbBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    currentImageIndex = Number(btn.dataset.index);
+    updateGalleryUI();
+  });
+});
+
+// Mobile previous image button
+if (mobilePrevBtn) {
+  mobilePrevBtn.addEventListener('click', () => {
+    currentImageIndex =
+      (currentImageIndex - 1 + productImages.length) % productImages.length;
+    updateGalleryUI();
+  });
+}
+
+// Mobile next image button
+if (mobileNextBtn) {
+  mobileNextBtn.addEventListener('click', () => {
+    currentImageIndex = (currentImageIndex + 1) % productImages.length;
+    updateGalleryUI();
+  });
+}
+
+
+// Lightbox functionality
+function updateLightboxUI() {
+  if (!lightboxMainImg) return;
+  lightboxMainImg.src = productImages[currentImageIndex];
+
+  lightboxThumbBtns.forEach((btn, idx) => {
+    const thumbImg = btn.querySelector('img');
+    const isActive = idx === currentImageIndex;
+
+    btn.classList.toggle('border-[var(--orange)]', isActive);
+    btn.classList.toggle('border-transparent', !isActive);
+
+    if (thumbImg) {
+      thumbImg.classList.toggle('opacity-50', isActive);
+    }
+  });
+}
+
+function openLightbox() {
+  if (!lightboxModal) return;
+  updateLightboxUI();
+  lightboxModal.classList.remove('hidden');
+  lightboxModal.classList.add('flex');
+}
+
+function closeLightbox() {
+  if (!lightboxModal) return;
+  lightboxModal.classList.add('hidden');
+  lightboxModal.classList.remove('flex');
+}
+
+
+if (mainProductImg) {
+  mainProductImg.addEventListener('click', () => {
+    if (window.innerWidth >= 768) {
+      openLightbox();
+    }
+  });
+}
+
+if (lightboxCloseBtn) {
+  lightboxCloseBtn.addEventListener('click', closeLightbox);
+}
+
+if (lightboxPrevBtn) {
+  lightboxPrevBtn.addEventListener('click', () => {
+    currentImageIndex =
+      (currentImageIndex - 1 + productImages.length) % productImages.length;
+    updateLightboxUI();
+    updateGalleryUI();
+  });
+}
+
+if (lightboxNextBtn) {
+  lightboxNextBtn.addEventListener('click', () => {
+    currentImageIndex = (currentImageIndex + 1) % productImages.length;
+    updateLightboxUI();
+    updateGalleryUI();
+  });
+}
+
+lightboxThumbBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    currentImageIndex = Number(btn.dataset.index);
+    updateLightboxUI();
+    updateGalleryUI();
+  });
+});
+
+// Escape key dabane par sirf Lightbox Modal band karna
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+
+  if (lightboxModal && !lightboxModal.classList.contains('hidden')) {
+    closeLightbox();
+  }
+});
+
+
+// cart quantity save on localStorage
+function saveCartToStorage() {
+  localStorage.setItem(CART_STORAGE_KEY, String(cartQuantity));
+}
+
+// cart quantity load from localStorage
+function loadCartFromStorage() {
+  const savedQty = localStorage.getItem(CART_STORAGE_KEY);
+  if (savedQty === null) return;
+
+  const parsedQty = Number(savedQty);
+  if (!Number.isNaN(parsedQty) && parsedQty >= 0) {
+    cartQuantity = parsedQty;
+  }
+
+  updateCartBadge();
+  renderCartUI();
+}
+
+loadCartFromStorage();

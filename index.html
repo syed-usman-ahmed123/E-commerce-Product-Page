@@ -189,79 +189,141 @@
         </div>
       </div>
 
-     <!-- Right Column: Product Details & Cart Controls -->
-    <div class="space-y-5 md:space-y-6">
-      <p class="text-xs md:text-[13px] font-bold uppercase tracking-[0.16em] text-[var(--orange)]">
-        Sneaker Company
-      </p>
+      <!-- Right Column: Product Details & Cart Controls -->
+      <div class="space-y-5 md:space-y-6">
+        <p class="text-xs md:text-[13px] font-bold uppercase tracking-[0.16em] text-[var(--orange)]">
+          Sneaker Company
+        </p>
 
-      <h1 class="text-[28px] md:text-[44px] font-bold leading-[1.1] text-[var(--very-dark-blue)]">
-        Fall Limited Edition Sneakers
-      </h1>
+        <h1 class="text-[28px] md:text-[44px] font-bold leading-[1.1] text-[var(--very-dark-blue)]">
+          Fall Limited Edition Sneakers
+        </h1>
 
-      <p class="text-[15px] md:text-[16px] leading-[1.65] text-[var(--dark-grayish-blue)]">
-        These low-profile sneakers are your perfect casual wear companion. Featuring a durable rubber outer sole, they’ll withstand everything the weather can offer.
-      </p>
+        <p class="text-[15px] md:text-[16px] leading-[1.65] text-[var(--dark-grayish-blue)]">
+          These low-profile sneakers are your perfect casual wear companion. Featuring a durable rubber outer sole,
+          they’ll withstand everything the weather can offer.
+        </p>
 
-      <!-- Price & Discount Block -->
-      <div class="flex items-center justify-between md:flex-col md:items-start md:gap-2 pt-1">
-        <div class="flex items-center gap-4">
-          <span id="current-price" class="text-[28px] font-bold text-[var(--very-dark-blue)]">$125.00</span>
-          <span class="rounded-md bg-[var(--very-dark-blue)] px-2.5 py-0.5 text-[15px] font-bold text-[var(--white)]">
-            50%
+        <!-- Price & Discount Block -->
+        <div class="flex items-center justify-between md:flex-col md:items-start md:gap-2 pt-1">
+          <div class="flex items-center gap-4">
+            <span id="current-price" class="text-[28px] font-bold text-[var(--very-dark-blue)]">$125.00</span>
+            <span class="rounded-md bg-[var(--very-dark-blue)] px-2.5 py-0.5 text-[15px] font-bold text-[var(--white)]">
+              50%
+            </span>
+          </div>
+          <span id="original-price" class="text-[16px] font-bold text-[var(--dark-grayish-blue)] line-through">
+            $250.00
           </span>
         </div>
-        <span id="original-price" class="text-[16px] font-bold text-[var(--dark-grayish-blue)] line-through">
-          $250.00
-        </span>
-      </div>
 
-      <!-- Quantity Counter & Add to Cart -->
-      <div class="flex flex-col md:flex-row gap-4 pt-2">
-        <!-- Quantity Stepper -->
-        <div class="flex h-14 w-full md:w-[155px] items-center justify-between rounded-xl bg-[var(--light-grayish-blue)] px-4">
-          <button
-            id="qty-minus-btn"
-            type="button"
-            aria-label="Decrease quantity"
-            class="flex h-8 w-8 items-center justify-center text-[var(--orange)] hover:opacity-70 transition-opacity cursor-pointer"
-          >
-            <svg width="12" height="4" viewBox="0 0 12 4" xmlns="http://www.w3.org/2000/svg">
-              <path d="M11.357.333A.641.641 0 0 0 11.333.333H.643A.34.34 0 0 0 .333.643v2.334c0 .352.291.643.643.643h10.69a.34.34 0 0 0 .31-.31V.643a.34.34 0 0 0-.622-.31Z" fill="currentColor" fill-rule="nonzero"/>
+        <!-- Quantity Counter & Add to Cart -->
+        <div class="flex flex-col md:flex-row gap-4 pt-2">
+          <!-- Quantity Stepper -->
+          <div
+            class="flex h-14 w-full md:w-[155px] items-center justify-between rounded-xl bg-[var(--light-grayish-blue)] px-4">
+            <button id="qty-minus-btn" type="button" aria-label="Decrease quantity"
+              class="flex h-8 w-8 items-center justify-center text-[var(--orange)] hover:opacity-70 transition-opacity cursor-pointer">
+              <svg width="12" height="4" viewBox="0 0 12 4" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M11.357.333A.641.641 0 0 0 11.333.333H.643A.34.34 0 0 0 .333.643v2.334c0 .352.291.643.643.643h10.69a.34.34 0 0 0 .31-.31V.643a.34.34 0 0 0-.622-.31Z"
+                  fill="currentColor" fill-rule="nonzero" />
+              </svg>
+            </button>
+
+            <span id="qty-value" class="font-bold text-[var(--very-dark-blue)] select-none">0</span>
+
+            <button id="qty-plus-btn" type="button" aria-label="Increase quantity"
+              class="flex h-8 w-8 items-center justify-center text-[var(--orange)] hover:opacity-70 transition-opacity cursor-pointer">
+              <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M12 7.023V4.977a.641.641 0 0 0-.643-.643h-3.69V.643A.641.641 0 0 0 7.022 0H4.977a.641.641 0 0 0-.643.643v3.69H.643A.641.641 0 0 0 0 4.978v2.046c0 .356.287.643.643.643h3.69v3.691c0 .356.288.643.644.643h2.046a.641.641 0 0 0 .643-.643v-3.69h3.691A.641.641 0 0 0 12 7.022Z"
+                  fill="currentColor" fill-rule="nonzero" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Add to Cart Button -->
+          <button id="add-to-cart-btn" type="button"
+            class="flex h-14 flex-1 items-center justify-center gap-4 rounded-xl bg-[var(--orange)] px-8 font-bold text-[var(--very-dark-blue)] hover:opacity-75 transition-opacity cursor-pointer shadow-lg shadow-[var(--orange)]/25">
+            <svg width="18" height="16" viewBox="0 0 22 20" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M20.925 3.641H3.863L3.61.816A.896.896 0 0 0 2.717 0H.897a.897.897 0 1 0 0 1.792h1l1.031 11.483c.073.828.52 1.726 1.291 2.336C2.83 17.385 4.099 20 6.359 20c1.875 0 3.197-1.87 2.554-3.642h4.905c-.642 1.77.677 3.642 2.555 3.642a2.72 2.72 0 0 0 2.717-2.717 2.72 2.72 0 0 0-2.717-2.717H6.365c-.681 0-1.274-.41-1.53-1.009l14.321-.842a.896.896 0 0 0 .817-.677l1.821-7.283a.897.897 0 0 0-.87-1.114ZM6.358 18.208a.926.926 0 0 1 0-1.85.926.926 0 0 1 0 1.85Zm10.015 0a.926.926 0 0 1 0-1.85.926.926 0 0 1 0 1.85Zm2.021-7.243-13.8.81-.57-6.341h15.753l-1.383 5.53Z"
+                fill="currentColor" fill-rule="nonzero" />
             </svg>
-          </button>
-
-          <span id="qty-value" class="font-bold text-[var(--very-dark-blue)] select-none">0</span>
-
-          <button
-            id="qty-plus-btn"
-            type="button"
-            aria-label="Increase quantity"
-            class="flex h-8 w-8 items-center justify-center text-[var(--orange)] hover:opacity-70 transition-opacity cursor-pointer"
-          >
-            <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 7.023V4.977a.641.641 0 0 0-.643-.643h-3.69V.643A.641.641 0 0 0 7.022 0H4.977a.641.641 0 0 0-.643.643v3.69H.643A.641.641 0 0 0 0 4.978v2.046c0 .356.287.643.643.643h3.69v3.691c0 .356.288.643.644.643h2.046a.641.641 0 0 0 .643-.643v-3.69h3.691A.641.641 0 0 0 12 7.022Z" fill="currentColor" fill-rule="nonzero"/>
-            </svg>
+            <span>Add to cart</span>
           </button>
         </div>
-
-        <!-- Add to Cart Button -->
-        <button
-          id="add-to-cart-btn"
-          type="button"
-          class="flex h-14 flex-1 items-center justify-center gap-4 rounded-xl bg-[var(--orange)] px-8 font-bold text-[var(--very-dark-blue)] hover:opacity-75 transition-opacity cursor-pointer shadow-lg shadow-[var(--orange)]/25"
-        >
-          <svg width="18" height="16" viewBox="0 0 22 20" xmlns="http://www.w3.org/2000/svg">
-            <path d="M20.925 3.641H3.863L3.61.816A.896.896 0 0 0 2.717 0H.897a.897.897 0 1 0 0 1.792h1l1.031 11.483c.073.828.52 1.726 1.291 2.336C2.83 17.385 4.099 20 6.359 20c1.875 0 3.197-1.87 2.554-3.642h4.905c-.642 1.77.677 3.642 2.555 3.642a2.72 2.72 0 0 0 2.717-2.717 2.72 2.72 0 0 0-2.717-2.717H6.365c-.681 0-1.274-.41-1.53-1.009l14.321-.842a.896.896 0 0 0 .817-.677l1.821-7.283a.897.897 0 0 0-.87-1.114ZM6.358 18.208a.926.926 0 0 1 0-1.85.926.926 0 0 1 0 1.85Zm10.015 0a.926.926 0 0 1 0-1.85.926.926 0 0 1 0 1.85Zm2.021-7.243-13.8.81-.57-6.341h15.753l-1.383 5.53Z" fill="currentColor" fill-rule="nonzero"/>
-          </svg>
-          <span>Add to cart</span>
-        </button>
       </div>
-    </div>
 
     </section>
   </main>
 
+
+  <!-- Desktop Lightbox Modal -->
+  <div id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Product image lightbox"
+    class="fixed inset-0 z-50 hidden  items-center justify-center bg-black/75 p-6">
+    <div class="w-full max-w-[450px]">
+      <!-- Top Close Button -->
+      <div class="mb-4 flex justify-end">
+        <button id="lightbox-close-btn" type="button" aria-label="Close lightbox"
+          class="text-white hover:text-[var(--orange)] transition-colors cursor-pointer">
+          <svg width="14" height="15" viewBox="0 0 14 15" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="m11.596.782 2.122 2.122L9.12 7.499l4.597 4.597-2.122 2.122L7 9.62l-4.595 4.597-2.122-2.122L4.878 7.5.282 2.904 2.404.782l4.595 4.596L11.596.782Z"
+              fill="currentColor" fill-rule="evenodd" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Lightbox Main Image + Prev/Next Buttons -->
+      <div class="relative max-h-[380px] aspect-square w-full">
+        <img id="lightbox-main-img" src="./images/image-product-1.jpg" alt="Expanded sneaker view"
+          class="h-full w-full rounded-2xl object-cover" />
+
+        <button id="lightbox-prev-btn" type="button" aria-label="Previous lightbox image"
+          class="absolute -left-5 top-1/2 -translate-y-1/2 flex h-12 w-12 items-center justify-center rounded-full bg-white text-[var(--very-dark-blue)] hover:text-[var(--orange)] cursor-pointer">
+          <svg width="12" height="18" viewBox="0 0 12 18" xmlns="http://www.w3.org/2000/svg">
+            <path d="M11 1 3 9l8 8" stroke="currentColor" stroke-width="3" fill="none" fill-rule="evenodd" />
+          </svg>
+        </button>
+
+        <button id="lightbox-next-btn" type="button" aria-label="Next lightbox image"
+          class="absolute -right-5 top-1/2 -translate-y-1/2 flex h-12 w-12 items-center justify-center rounded-full bg-white text-[var(--very-dark-blue)] hover:text-[var(--orange)] cursor-pointer">
+          <svg width="13" height="18" viewBox="0 0 13 18" xmlns="http://www.w3.org/2000/svg">
+            <path d="m2 1 8 8-8 8" stroke="currentColor" stroke-width="3" fill="none" fill-rule="evenodd" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Lightbox Thumbnails -->
+      <div class="mt-6 grid grid-cols-4 gap-6 px-8">
+        <button type="button" data-index="0"
+          class="lightbox-thumb-btn relative aspect-square overflow-hidden rounded-xl border-2 border-[var(--orange)] bg-white cursor-pointer">
+          <img src="./images/image-product-1-thumbnail.jpg" alt="Lightbox thumbnail 1"
+            class="h-full w-full object-cover opacity-50 transition-opacity" />
+        </button>
+
+        <button type="button" data-index="1"
+          class="lightbox-thumb-btn relative aspect-square overflow-hidden rounded-xl border-2 border-transparent bg-white hover:opacity-80 cursor-pointer">
+          <img src="./images/image-product-2-thumbnail.jpg" alt="Lightbox thumbnail 2"
+            class="h-full w-full object-cover transition-opacity" />
+        </button>
+
+        <button type="button" data-index="2"
+          class="lightbox-thumb-btn relative aspect-square overflow-hidden rounded-xl border-2 border-transparent bg-white hover:opacity-80 cursor-pointer">
+          <img src="./images/image-product-3-thumbnail.jpg" alt="Lightbox thumbnail 3"
+            class="h-full w-full object-cover transition-opacity" />
+        </button>
+
+        <button type="button" data-index="3"
+          class="lightbox-thumb-btn relative aspect-square overflow-hidden rounded-xl border-2 border-transparent bg-white hover:opacity-80 cursor-pointer">
+          <img src="./images/image-product-4-thumbnail.jpg" alt="Lightbox thumbnail 4"
+            class="h-full w-full object-cover transition-opacity" />
+        </button>
+      </div>
+    </div>
+  </div>
   <!-- <footer class="attribution">
     Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
     Coded by <a href="https://syedusmanahmed.vercel.app/">Syed Usman Ahmed</a>.
