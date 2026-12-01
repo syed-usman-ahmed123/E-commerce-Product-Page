@@ -327,4 +327,20 @@ function loadCartFromStorage() {
   renderCartUI();
 }
 
+
+
+// cart dropdown close on outside click
+document.addEventListener('click', (event) => {
+  if (!cartDropdown || !cartToggleBtn) return;
+
+  const isDropdownOpen = !cartDropdown.classList.contains('hidden');
+  const clickedInsideDropdown = cartDropdown.contains(event.target);
+  const clickedToggleBtn = cartToggleBtn.contains(event.target);
+
+  if (isDropdownOpen && !clickedInsideDropdown && !clickedToggleBtn) {
+    cartDropdown.classList.add('hidden');
+  }
+});
+
+
 loadCartFromStorage();
