@@ -3,6 +3,8 @@ const menuOpenBtn = document.getElementById('menu-open-btn');
 const menuCloseBtn = document.getElementById('menu-close-btn');
 const mobileMenuBackdrop = document.getElementById('mobile-menu-backdrop');
 const mobileDrawer = document.getElementById('mobile-drawer');
+// nav links
+const navLinks = document.querySelectorAll('.nav-link');
 // Quantity increment/decrement
 const qtyMinusBtn = document.getElementById('qty-minus-btn');
 const qtyPlusBtn = document.getElementById('qty-plus-btn');
@@ -341,6 +343,50 @@ document.addEventListener('click', (event) => {
     cartDropdown.classList.add('hidden');
   }
 });
+
+
+// Navigation link active state management
+
+function setActiveNavLink(targetLink) {
+  navLinks.forEach((link) => {
+    link.classList.remove(
+      'border-[var(--orange)]',
+      'text-[var(--very-dark-blue)]',
+    
+    );
+    link.classList.add(
+      'border-transparent',
+      'text-[var(--dark-grayish-blue)]'
+    );
+    link.removeAttribute('aria-current');
+  });
+
+  targetLink.classList.remove(
+    'border-transparent',
+    'text-[var(--dark-grayish-blue)]'
+  );
+  targetLink.classList.add(
+    'border-[var(--orange)]',
+    'text-[var(--very-dark-blue)]',
+   
+  );
+  targetLink.setAttribute('aria-current', 'page');
+}
+
+navLinks.forEach((link) => {
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    setActiveNavLink(link);
+  });
+});
+
+
+const defaultActiveLink = Array.from(navLinks).find(
+  (link) => link.textContent.trim() === 'Women'
+);
+if (defaultActiveLink) {
+  setActiveNavLink(defaultActiveLink);
+}
 
 
 loadCartFromStorage();
