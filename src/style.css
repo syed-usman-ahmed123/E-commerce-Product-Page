@@ -40,3 +40,12 @@ body {
     padding-right: 0;
   }
 } */
+
+#mobile-drawer ul a {
+  color: var(--very-dark-blue);
+  transition: color 150ms ease;
+}
+
+#mobile-drawer ul a:hover {
+  color: var(--orange);
+}
