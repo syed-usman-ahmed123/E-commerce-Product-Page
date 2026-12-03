@@ -37,8 +37,8 @@ Users are able to:
 
 ### Links
 
-- **Live Site URL:** [Add your live deployed URL here]
-- **Repository URL:** [Add your GitHub repository URL here]
+- **Live Site URL:** https://usmane-commerce-product-page.netlify.app/
+- **Repository URL:** https://github.com/syed-usman-ahmed123/E-commerce-Product-Page
 
 ---
 
@@ -87,4 +87,4 @@ To run this project locally:
 ## Author
 
 - Portfolio - [Syed Usman Ahmed](https://syedusmanahmed.vercel.app/)
-- Frontend Mentor - [@yourusername](https://www.frontendmentor.io/profile/yourusername)
+- Frontend Mentor - [@yourusername](https://www.frontendmentor.io/profile/syed-usman-ahmed123)
