@@ -87,4 +87,4 @@ To run this project locally:
 ## Author
 
 - Portfolio - [Syed Usman Ahmed](https://syedusmanahmed.vercel.app/)
-- Frontend Mentor - [@yourusername](https://www.frontendmentor.io/profile/syed-usman-ahmed123)
+- Frontend Mentor - [@Usman](https://www.frontendmentor.io/profile/syed-usman-ahmed123)
